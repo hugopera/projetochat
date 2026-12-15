@@ -9,14 +9,13 @@ clientes = {}
 lock = threading.Lock()
 
 padroes = {
-    "email": r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b",
-    "telefone": r"(?:\+351\s?|00351\s?)?\b(?:9[1236]\d|2\d{2})[\s.-]?\d{3}[\s.-]?\d{3}\b",
-    "ip": r"\b(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\b",
-    "data de nascimento": r"\b(?:0[1-9]|[12]\d|3[01])[/.-](?:0[1-9]|1[0-2])[/.-](?:19|20)\d{2}\b",
-    "cartao de credito": r"\b(?:\d{4}[\s-]?){3}\d{4}\b",
-    "nome completo": r"(?i)\bchamo-me\s+([a-zà-ÿ]{2,}(?:\s+(?:d[aeo]s?|e|[a-zà-ÿ]{2,})){1,4})\b",
+    "email": r"[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]+",
+    "telefone": r"\b[29]\d{2} ?\d{3} ?\d{3}\b",
+    "ip": r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b",
+    "data de nascimento": r"\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b",
+    "cartao de credito": r"\b\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}\b",
+    "nome completo": r"([Cc]hamo-me|[Mm]eu nome é) [A-Z]\w+ [A-Z]\w+",
 }
-
 suspeitas = ["password", "senha", "urgente", "sou do banco", "clica no link", "ganhaste", "premio"]
 
 
