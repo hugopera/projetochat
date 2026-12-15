@@ -14,8 +14,10 @@ padroes = {
     "ip": r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b",
     "data de nascimento": r"\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b",
     "cartao de credito": r"\b\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}\b",
-    "nome completo": r"([Cc]hamo-me|[Mm]eu nome é) [A-Z]\w+ [A-Z]\w+",
+    "nome": r"([Cc]hamo-me|[Mm]eu nome .) \w+",
+    "nome completo": r"\b[A-Z]\w+ [A-Z]\w+",
 }
+
 suspeitas = ["password", "senha", "urgente", "sou do banco", "clica no link", "ganhaste", "premio"]
 
 
