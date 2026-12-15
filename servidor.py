@@ -23,11 +23,10 @@ suspeitas = ["password", "senha", "urgente", "sou do banco", "clica no link",
 
 
 def enviar_todos(msg, remetente):
-    lock.acquire()
-    for nome in clientes:
-        if nome != remetente:
-            clientes[nome].send(msg.encode())
-    lock.release()
+    with lock:
+        for nome in clientes:
+            if nome != remetente:
+                clientes[nome].send(msg.encode())
 
 
 def verificar(nome, msg):
@@ -66,9 +65,8 @@ def tratar_cliente(conn):
         conn.close()
         return
 
-    lock.acquire()
-    clientes[nome] = conn
-    lock.release()
+    with lock:
+        clientes[nome] = conn
     print(nome + " ligou-se")
     enviar_todos("*** " + nome + " entrou no chat", nome)
 
@@ -80,9 +78,8 @@ def tratar_cliente(conn):
         if verificar(nome, msg):
             enviar_todos(nome + ": " + msg, nome)
 
-    lock.acquire()
-    del clientes[nome]
-    lock.release()
+    with lock:
+        del clientes[nome]
     print(nome + " desligou-se")
     enviar_todos("*** " + nome + " saiu do chat", nome)
     conn.close()
