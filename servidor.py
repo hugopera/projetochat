@@ -10,7 +10,7 @@ lock = threading.Lock()
 
 padroes = {
     "email": r"[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]+",
-    "telefone": r"\b[29]\d{2} ?\d{3} ?\d{3}\b",
+    "telefone": r"\+351 ?\d{3} ?\d{3} ?\d{3}|\b\d{3} ?\d{3} ?\d{3}\b",
     "ip": r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b",
     "data de nascimento": r"\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b",
     "cartao de credito": r"\b\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}\b",
