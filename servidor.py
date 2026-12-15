@@ -18,7 +18,8 @@ padroes = {
     "nome completo": r"\b[A-Z]\w+ [A-Z]\w+",
 }
 
-suspeitas = ["password", "senha", "urgente", "sou do banco", "clica no link", "ganhaste", "premio"]
+suspeitas = ["password", "senha", "urgente", "sou do banco", "clica no link",
+             "ganhaste", "premio", "prémio", "dados bancarios", "dados bancários"]
 
 
 def enviar_todos(msg, remetente):
@@ -35,7 +36,7 @@ def verificar(nome, msg):
     for palavra in suspeitas:
         if palavra in minusculas:
             contador = contador + 1
-    if contador >= 2:
+    if contador >= 1:
         print("Mensagem suspeita de " + nome)
 
     dados = ""
